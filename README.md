@@ -1,31 +1,42 @@
-# Zomato Business Intelligence & Machine Learning
+# Zomato Business Intelligence & Machine Learning Capstone
 
-**Data Science internship capstone | Python • Pandas • NumPy • PostgreSQL • scikit-learn • Power BI**
+An end-to-end internship project covering all seven phases: data collection, cleaning, EDA, SQL, machine learning, Power BI dashboard design, and business recommendations.
 
-This repository contains the code and documentation for an end-to-end analytics project based on the 12-table internship training dataset supplied for the Zomato business case.
+## Data integrity
+This project uses the 12 Zomato-related training CSVs supplied for the assignment. They are **not verified official Zomato production records**. The findings should be described as training-dataset analysis, not as official Zomato operational results.
 
-> **Data transparency:** The supplied files are training/simulation records and have not been independently verified as live Zomato production data. Dataset files and trained model binaries are not committed publicly because the source customer table contains contact-like fields. The complete private submission ZIP contains the working data package.
+## Work completed
+- Audited all 12 source tables: cities, customers, restaurants, menu, delivery partners, promotions, orders, order items, payments, customer feedback, weather, and traffic.
+- Cleaned mixed date formats, standardized text, removed duplicate primary-key rows, flagged invalid numeric/rating values, and produced cleaned CSVs and a data-quality log.
+- Performed EDA for order trends, order status, city revenue, and delivery-time distribution.
+- Included PostgreSQL schema and business query bank, plus dashboard-oriented SQL examples.
+- Compared four regression algorithms for delivery time and three classification algorithms for a 60-day inactivity/churn label.
+- Saved model artifacts, holdout predictions, evaluation tables, and plots.
+- Prepared a six-page Power BI build guide with data relationships and starter DAX measures.
+- Wrote business insights, recommendations, and limitations.
 
-## Scope
-- Clean and validate 12 relational tables.
-- Create an order-level analytics table and customer 60-day inactivity snapshot.
-- Answer 25 business questions with PostgreSQL.
-- Produce 30 EDA visualizations (15 Matplotlib + 15 Seaborn).
-- Compare four delivery-time regressors and four churn classifiers.
-- Provide a six-page Power BI dashboard blueprint and DAX measures.
+## Actual holdout results
+| Workstream | Selected model | Results |
+|---|---|---|
+| Delivery time | Gradient Boosting | MAE 8.03 min; RMSE 10.05 min; R² -0.012 |
+| 60-day inactivity | Random Forest | F1 0.931; ROC-AUC 0.491 |
 
-## Run locally
-Python 3.10+ is recommended. Place permitted source CSVs in `data/raw/` and run `python run_pipeline.py` after installing `requirements.txt`.
+**Interpretation:** delivery-time prediction is currently weak (negative R²). Churn F1 is inflated by a highly imbalanced label (87.2% positive); ROC-AUC near 0.5 indicates near-random ranking. Neither model is production-ready. These limitations are explicitly documented rather than hidden.
 
-## Current model results
-Delivery Gradient Boosting holdout: MAE 11.44 minutes, RMSE 15.32 minutes, R² -0.015. The PRD target R² ≥ 0.75 is not met.
+## Submission package
+Download the complete project ZIP from the ChatGPT conversation attachment. It contains raw and cleaned CSVs, notebook, SQL, models, charts, metrics, reports, and Power BI guide.
 
-Churn Gradient Boosting: F1 0.931, ROC-AUC 0.497; majority-class baseline F1 0.931, ROC-AUC 0.500. F1 is inflated by class imbalance and the model has no useful ranking power. Neither model is production-ready.
+## Run in Google Colab
+Open `notebooks/Zomato_Project_Google_Colab.ipynb` from the ZIP in Google Colab. Follow the setup instructions and set the extracted project directory. Dependencies are listed in `requirements.txt`.
 
 ## Power BI
-The six-page blueprint covers Executive, Customer, Restaurant, Delivery, Sales and ML dashboards. DAX measures are provided. The final `.pbix` must be created in Power BI Desktop and is not generated here. Power BI Desktop is not natively available on macOS.
+See `powerbi/POWER_BI_DASHBOARD_GUIDE.md` for the six-page dashboard plan and DAX. A Power BI Desktop `.pbix` must be created in Power BI Desktop; this repository does not claim to contain one.
 
-## Limitations
-Customer coordinates are not supplied, so distance cannot be calculated. Weather and traffic are joined at city-day level. The data is a training dataset, not verified live Zomato production data.
-
-See `documentation/PROJECT_STATUS.md` and `powerbi/dashboard_guide.md` for details.
+## Repository structure
+- `data/` raw and cleaned training datasets
+- `notebooks/` Colab notebook
+- `sql/` database schema and business queries
+- `models/` saved sklearn model pipelines
+- `outputs/` evaluation results, predictions, charts, and reports
+- `powerbi/` dashboard specification and DAX
+- `docs/` cleaning and methodology notes
