@@ -55,3 +55,10 @@ This repository currently contains a reproducible starter workflow. Dataset-back
 ## Author
 **Vanshika Dalal**  
 GitHub: https://github.com/vanshikadalal1609
+
+
+## Synthetic demonstration package
+
+A separate reproducible demo package includes generated order/customer CSVs, a Colab notebook, trained model artifacts, holdout predictions and diagnostic plots. **These are synthetic demonstration data, not actual Zomato records.** Use them to verify the workflow only; replace them with approved/licensed data before presenting business conclusions.
+
+See [dataset provenance](data/DATA_NOTICE.md) and [demonstration model results](docs/DEMO_MODEL_RESULTS.md).
