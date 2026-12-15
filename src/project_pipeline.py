@@ -115,9 +115,9 @@ def train_models(root,b,ch):
     out=root/"outputs/metrics"; models=root/"models"; out.mkdir(parents=True,exist_ok=True); models.mkdir(exist_ok=True)
     d=b[b.OrderStatus.isin(["Delivered","Delivered Late"])&b.DeliveryTimeMinutes.between(1,180)].copy()
     df=[c for c in ["FoodCost","DeliveryFee","Discount","FinalAmount","OrderHour","IsWeekend","PeakHour","Age","CustomerTenureDays","BasketItems","BasketValue","TrafficScore","RainImpact","Temperature","Rainfall","Humidity","AverageSpeed","AverageDeliveryTime","CompletedDeliveries","Rating","Rating_partner","AverageCost","Cuisine","VehicleType","City_restaurant","WeatherCondition","TrafficLevel","PaymentMethod"] if c in d]
-    X=d[df].astype(object).where(pd.notna(d[df]),np.nan); y=d.DeliveryTimeMinutes
+    X=d[df].copy(); y=d.DeliveryTimeMinutes
     for c in X:
-        if X[c].dtype=="object": X[c]=X[c].apply(lambda v:str(v) if pd.notna(v) else np.nan)
+        if not pd.api.types.is_numeric_dtype(X[c]): X[c]=X[c].apply(lambda v:str(v) if pd.notna(v) else np.nan)
     Xt,Xv,yt,yv=train_test_split(X,y,test_size=.2,random_state=42)
     reg={"Linear Regression":LinearRegression(),"Decision Tree":DecisionTreeRegressor(max_depth=12,min_samples_leaf=8,random_state=42),"Random Forest":RandomForestRegressor(n_estimators=120,min_samples_leaf=3,n_jobs=-1,random_state=42),"Gradient Boosting":GradientBoostingRegressor(n_estimators=100,max_depth=3,learning_rate=.05,random_state=42)}
     rows=[]; fitted={}
@@ -128,9 +128,9 @@ def train_models(root,b,ch):
     best=fitted[comp.iloc[0].model]; dump(best,models/"delivery_time_best_model.joblib",compress=3)
     # Churn classifiers
     cf=[c for c in ["OrderCount","TotalSpend","AvgOrderValue","DaysSinceLastOrder","CustomerTenureDays","AvgDeliveryTime","CancelledOrders","LateOrders","Age","Gender","City","Membership","PreferredCuisine"] if c in ch]
-    X=ch[cf].astype(object).where(pd.notna(ch[cf]),np.nan); y=ch.Churn60d.astype(int)
+    X=ch[cf].copy(); y=ch.Churn60d.astype(int)
     for c in X:
-        if X[c].dtype=="object": X[c]=X[c].apply(lambda v:str(v) if pd.notna(v) else np.nan)
+        if not pd.api.types.is_numeric_dtype(X[c]): X[c]=X[c].apply(lambda v:str(v) if pd.notna(v) else np.nan)
     Xt,Xv,yt,yv=train_test_split(X,y,test_size=.2,random_state=42,stratify=y)
     cls={"Logistic Regression":LogisticRegression(max_iter=1000,class_weight="balanced"),"Decision Tree":DecisionTreeClassifier(max_depth=8,class_weight="balanced",random_state=42),"Random Forest":RandomForestClassifier(n_estimators=120,class_weight="balanced",n_jobs=-1,random_state=42),"Gradient Boosting":GradientBoostingClassifier(n_estimators=100,max_depth=2,learning_rate=.05,random_state=42)}
     rows=[]; fitted={}
