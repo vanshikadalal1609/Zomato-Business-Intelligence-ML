@@ -1,0 +1,1 @@
+The provided CSVs are Zomato-related training/simulated records and are not verified official Zomato production data. All analysis is limited to the uploaded training dataset.
